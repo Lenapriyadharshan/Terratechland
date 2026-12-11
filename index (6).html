@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1b30">
+  <title>TerraTech — National Land Governance Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#0b1b30; --navy2:#10243d; --cream:#f7f4ed; --sand:#e9dfc9;
+      --sage:#8dafa6; --sage-dark:#44655d; --ink:#10243d; --muted:#354862;
+      --soft:#c4c6ce; --white:#fff; --line:rgba(16,36,61,.12);
+      --shadow:0 18px 45px rgba(11,27,48,.12);
+      --radius:26px; --max:1280px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:105px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .container{width:min(var(--max),100%);margin-inline:auto;padding-inline:24px}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--sage-dark)}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:Manrope,Inter,sans-serif}
+    h2{font-size:clamp(30px,3.2vw,40px);line-height:1.16;letter-spacing:-.8px;margin-bottom:18px}
+    .section{padding:80px 0}
+    .section-head{margin-bottom:40px}
+    .section-head p{max-width:720px;color:var(--muted);font-size:16px;line-height:1.75;margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 28px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.1px;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--sand);color:var(--navy);box-shadow:0 10px 20px rgba(0,0,0,.12)}
+    .btn-dark{background:var(--navy2);color:white}
+    .btn-glass{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.25);color:white;backdrop-filter:blur(12px)}
+    .btn-outline{border-color:rgba(255,255,255,.35);color:white;background:rgba(255,255,255,.08)}
+    /* Floating glass navigation */
+    .site-header{position:absolute;z-index:20;top:16px;left:0;width:100%;padding-inline:24px}
+    .nav{width:min(var(--max),100%);height:64px;margin:auto;padding:0 25px;border:1px solid rgba(255,255,255,.15);border-radius:28px;background:rgba(16,36,61,.82);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 18px rgba(0,0,0,.1)}
+    .brand{display:flex;align-items:center;gap:9px;color:#fff;font:600 18px Manrope,sans-serif;letter-spacing:-.45px}
+    .brand-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(233,223,201,.3);background:rgba(233,223,201,.12);border-radius:11px;color:var(--sand)}
+    .brand-mark svg{width:21px;height:21px}
+    .nav-links{display:flex;align-items:center;gap:25px;color:var(--soft);font-size:14px;font-weight:600}
+    .nav-links a:first-child{color:var(--sand)}
+    .nav-links a:hover,.footer a:hover{color:var(--sand)}
+    .nav-actions{display:flex;gap:8px;align-items:center}
+    .nav-actions .btn{padding:9px 20px}
+    .menu-toggle{display:none;background:transparent;color:#fff;border:0;font-size:24px}
+    /* Hero */
+    .hero{min-height:1024px;padding:160px 0 110px;background:var(--navy);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center}
+    .hero:before,.hero:after{content:"";position:absolute;inset:-15%;pointer-events:none;background:
+      repeating-radial-gradient(ellipse at 78% 48%,transparent 0 42px,rgba(141,175,166,.12) 43px 44px,transparent 45px 74px);
+      transform:rotate(-13deg);opacity:.65}
+    .hero:after{inset:auto -10% -15% 35%;height:60%;background:repeating-radial-gradient(ellipse at center,transparent 0 30px,rgba(233,223,201,.08) 31px 32px,transparent 33px 60px);transform:rotate(15deg)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+    .hero-copy{max-width:600px}
+    .hero .eyebrow{color:var(--sage);margin-bottom:24px}
+    .hero h1{font-size:clamp(42px,4.2vw,56px);line-height:1.12;letter-spacing:-1.6px;margin:0 0 24px;font-weight:800}
+    .hero h1 span{color:var(--sand)}
+    .hero-copy>p{max-width:590px;color:var(--soft);font-size:17px;line-height:1.65;letter-spacing:-.1px;margin-bottom:28px}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+    .hero-note{color:rgba(233,223,201,.8);font-size:13px;margin:26px 0 0}
+    .visual-shell{padding:13px;border-radius:28px;background:rgba(16,36,61,.65);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(24px);box-shadow:0 25px 50px rgba(0,0,0,.25)}
+    .map-art{position:relative;aspect-ratio:4/3;border-radius:23px;overflow:hidden;background:#122d42}
+    .map-art svg{width:100%;height:100%;display:block}
+    .map-tag,.telemetry{position:absolute;backdrop-filter:blur(12px);background:rgba(11,27,48,.78);border:1px solid rgba(255,255,255,.17);border-radius:18px}
+    .map-tag{top:16px;left:16px;padding:9px 15px;display:flex;gap:9px;align-items:center;color:white;font:500 11px "Red Hat Mono",monospace;letter-spacing:.3px}
+    .map-tag i{width:8px;height:8px;background:#8dafa6;border-radius:50%;box-shadow:0 0 12px #8dafa6}
+    .telemetry{right:16px;bottom:16px;padding:11px 17px}
+    .telemetry b{display:block;color:var(--sage);font-size:11px;letter-spacing:.6px;margin-bottom:5px}
+    .telemetry span{color:var(--sand);font:500 13px "Red Hat Mono",monospace}
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+    .about-copy p{font-size:17px;line-height:1.65;color:var(--muted);margin-bottom:18px}
+    .about-copy .btn{margin-top:8px}
+    .data-card{padding:17px;border-radius:28px;background:rgba(255,255,255,.76);border:1px solid rgba(16,36,61,.1);box-shadow:0 10px 20px rgba(0,0,0,.08);backdrop-filter:blur(24px)}
+    .data-art{overflow:hidden;border-radius:23px;background:#142f43}
+    .data-art svg{width:100%;display:block;aspect-ratio:4/3}
+    .data-tags{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .data-tag{background:#f3f0e9;border:1px solid rgba(16,36,61,.06);padding:17px;min-height:94px}
+    .data-tag strong{display:block;color:var(--sage-dark);font-size:12px;letter-spacing:.4px;margin-bottom:7px}
+    .data-tag span{font-size:13px;line-height:1.5}
+    /* Problem cards */
+    .problem{background:#f0ede5}
+    .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .info-card{background:#fff;border:1px solid rgba(16,36,61,.08);border-radius:22px;padding:25px;min-height:221px;box-shadow:0 8px 20px rgba(16,36,61,.04)}
+    .icon-box{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#e9dfc9;color:#44655d;margin-bottom:16px}
+    .icon-box svg{width:23px;height:23px}
+    .info-card h3,.feature-card h3,.audience-card h3{font-size:18px;line-height:1.35;margin-bottom:12px;letter-spacing:-.25px}
+    .info-card p,.feature-card p,.audience-card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+    /* Features */
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .feature-card{background:#fff;border:1px solid rgba(16,36,61,.08);border-radius:22px;padding:25px;min-height:186px;box-shadow:0 8px 20px rgba(16,36,61,.04);transition:transform .2s,box-shadow .2s}
+    .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .feature-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+    .feature-top .icon-box{margin:0}
+    .arrow{color:#91a39b;font-size:22px}
+    /* Workflow */
+    .workflow{background:var(--navy);color:#fff}
+    .workflow .section-head p{color:var(--soft)}
+    .workflow .eyebrow{color:var(--sage)}
+    .workflow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .step-card{padding:17px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.06);backdrop-filter:blur(16px);min-height:174px}
+    .step-no{width:40px;height:40px;border-radius:12px;background:rgba(233,223,201,.14);color:var(--sand);display:grid;place-items:center;font:600 13px "Red Hat Mono",monospace;margin-bottom:17px}
+    .step-card h3{font-size:17px;margin-bottom:8px}
+    .step-card p{font-size:13px;line-height:1.55;color:var(--soft);margin:0}
+    /* Audience */
+    .audience-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .audience-card{background:#fff;border:1px solid rgba(16,36,61,.08);border-radius:22px;padding:25px;min-height:234px}
+    /* CTA */
+    .cta-wrap{padding:80px 0;background:var(--cream)}
+    .cta-panel{position:relative;overflow:hidden;padding:65px;border-radius:28px;background:var(--navy2);color:#fff;box-shadow:var(--shadow)}
+    .cta-panel:before{content:"";position:absolute;inset:0;opacity:.28;background:repeating-radial-gradient(ellipse at 78% 130%,transparent 0 36px,rgba(233,223,201,.3) 37px 38px,transparent 39px 66px)}
+    .cta-content{position:relative;z-index:1;max-width:670px}
+    .cta-panel h2{font-size:40px;color:#fff;margin-bottom:20px}
+    .cta-panel h2 span{color:var(--sand)}
+    .cta-panel p{color:var(--soft);line-height:1.7;margin-bottom:24px}
+    .cta-actions{display:flex;gap:16px;flex-wrap:wrap}
+    /* Contact form - added as a distinct section while preserving the CTA and other page sections */
+    .contact{background:#f0ede5;padding:76px 0}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}
+    .contact-copy p{max-width:440px;color:var(--muted);line-height:1.75}
+    .contact-card{background:#fff;border:1px solid rgba(16,36,61,.09);border-radius:26px;padding:30px;box-shadow:var(--shadow)}
+    .contact-card h3{font-size:23px;margin-bottom:8px}
+    .contact-card .hint{color:#657287;font-size:13px;margin-bottom:22px}
+    .field{margin-bottom:17px}
+    .field label{display:block;font-size:13px;font-weight:700;color:#263b54;margin-bottom:8px}
+    .field input{width:100%;height:50px;border:1px solid #d8ddd9;border-radius:12px;padding:0 15px;color:var(--ink);background:#fbfcfa;outline:none;transition:border .2s,box-shadow .2s}
+    .field input:focus{border-color:#78988e;box-shadow:0 0 0 4px rgba(141,175,166,.18)}
+    .contact-card .btn{width:100%;border:0;margin-top:4px}
+    .form-status{display:none;margin:15px 0 0;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+    .form-status.success{display:block;background:#e7f3ed;color:#245b42}
+    .form-status.error{display:block;background:#fff0ed;color:#9a3427}
+    /* Footer */
+    .footer{background:var(--navy);color:#fff;padding:49px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:2.2fr 1.25fr .85fr .9fr;gap:32px;padding-bottom:49px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .footer-brand{margin-bottom:16px}
+    .footer-about p{max-width:385px;color:var(--soft);font-size:15px;line-height:1.55}
+    .footer h4{font-size:12px;letter-spacing:.5px;color:var(--sand);margin:0 0 17px}
+    .footer-links{display:flex;flex-direction:column;gap:12px}
+    .footer-links a{color:var(--soft);font-size:13px}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:24px;color:var(--soft);font-size:13px}
+    @media(max-width:1000px){
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .hero{min-height:auto;padding:160px 0 80px}
+      .hero-copy{max-width:760px}
+      .visual-shell{max-width:700px}
+      .card-grid{grid-template-columns:repeat(2,1fr)}
+      .workflow-grid{grid-template-columns:repeat(3,1fr)}
+      .audience-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+      .footer-about{grid-column:1/-1}
+      .contact-grid{grid-template-columns:1fr 1fr;gap:24px}
+    }
+    @media(max-width:720px){
+      .site-header{top:10px;padding-inline:12px}
+      .nav{height:60px;padding:0 15px;border-radius:20px}
+      .nav-links,.nav-actions{display:none}
+      .menu-toggle{display:block}
+      .nav.open{height:auto;align-items:flex-start;flex-wrap:wrap;padding-block:12px}
+      .nav.open .nav-links{display:flex;order:3;width:100%;flex-direction:column;align-items:flex-start;gap:16px;padding:15px 0 6px}
+      .nav.open .nav-actions{display:flex;order:4;width:100%;padding-bottom:5px}
+      .container{padding-inline:18px}
+      .section{padding:62px 0}
+      .hero{padding:130px 0 65px}
+      .hero h1{font-size:42px}
+      .hero-copy>p{font-size:15px}
+      .hero-actions{gap:10px}
+      .btn{padding:13px 20px}
+      .data-tags{gap:8px}
+      .data-tag{padding:12px;min-height:90px}
+      .card-grid,.feature-grid{grid-template-columns:1fr}
+      .workflow-grid{grid-template-columns:repeat(2,1fr)}
+      .audience-grid{grid-template-columns:repeat(2,1fr)}
+      .cta-wrap{padding:62px 0}
+      .cta-panel{padding:34px 24px}
+      .cta-panel h2{font-size:31px}
+      .contact-grid{grid-template-columns:1fr}
+      .contact-card{padding:23px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+      .footer-about{grid-column:1/-1}
+      .footer-bottom{flex-direction:column;gap:8px}
+    }
+    @media(max-width:430px){
+      .hero h1{font-size:36px}
+      .workflow-grid,.audience-grid{grid-template-columns:1fr}
+      .data-tags{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .footer-about{grid-column:1/-1}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" id="siteNav" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5 8.2 5l4.1 13.5L16.5 5 20 18.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span>TerraTech</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#audience">Who We Serve</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions"><a class="btn btn-glass" href="#contact">Sign In</a><a class="btn btn-primary" href="#contact">Get Started</a></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">National Digital Platform for Land Governance</div>
+          <h1>Understand Land Better.<br>Make <span>Decisions Smarter.</span></h1>
+          <p>Bringing land information, geospatial intelligence and research together in one digital environment. Explore connected datasets, understand land-use patterns and support informed decisions through reliable evidence.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#features">Explore the Platform <span aria-hidden="true">↗</span></a><a class="btn btn-glass" href="#contact">Get Started</a></div>
+          <p class="hero-note">Research • Policy Innovation • Evidence-Based Decisions</p>
+        </div>
+        <div class="visual-shell">
+          <div class="map-art" role="img" aria-label="Illustrative layered geospatial map with land parcels and location markers">
+            <svg viewBox="0 0 700 525" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mapBg" x2="1" y2="1"><stop stop-color="#173a4d"/><stop offset="1" stop-color="#0b1b30"/></linearGradient>
+                <linearGradient id="land" x2="1" y2="1"><stop stop-color="#759b84" stop-opacity=".9"/><stop offset="1" stop-color="#c7b98b" stop-opacity=".65"/></linearGradient>
+                <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#b9d0c6" stroke-opacity=".15" stroke-width="1"/></pattern>
+                <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <rect width="700" height="525" fill="url(#mapBg)"/><rect width="700" height="525" fill="url(#grid)"/>
+              <g fill="none" stroke="#9db8aa" stroke-opacity=".23" stroke-width="2">
+                <path d="M-20 120C90 35 140 195 250 120S440 30 720 135"/><path d="M-20 155C90 70 140 230 250 155S440 65 720 170"/>
+                <path d="M-20 190C90 105 140 265 250 190S440 100 720 205"/><path d="M-20 225C90 140 140 300 250 225S440 135 720 240"/>
+                <path d="M-20 390C90 305 180 450 300 375S520 310 720 410"/><path d="M-20 425C90 340 180 485 300 410S520 345 720 445"/>
+              </g>
+              <g transform="translate(95 75) rotate(-12 250 180)">
+                <path d="M15 70 170 5 315 45 445 5 560 110 505 300 355 355 210 320 55 365Z" fill="url(#land)" fill-opacity=".28" stroke="#d8cda9" stroke-opacity=".75" stroke-width="2"/>
+                <path d="M15 70 170 5 190 155 55 190Z" fill="#b3c89a" fill-opacity=".36" stroke="#d9e2c4" stroke-opacity=".6"/>
+                <path d="M170 5 315 45 300 190 190 155Z" fill="#8eb29a" fill-opacity=".32" stroke="#d9e2c4" stroke-opacity=".6"/>
+                <path d="M315 45 445 5 455 160 300 190Z" fill="#d0b77f" fill-opacity=".3" stroke="#e6d6ad" stroke-opacity=".6"/>
+                <path d="M55 190 190 155 210 320 55 365Z" fill="#739c8b" fill-opacity=".32" stroke="#d9e2c4" stroke-opacity=".6"/>
+                <path d="M190 155 300 190 355 355 210 320Z" fill="#d3c28e" fill-opacity=".3" stroke="#e6d6ad" stroke-opacity=".6"/>
+                <path d="M300 190 455 160 505 300 355 355Z" fill="#9dbb9e" fill-opacity=".28" stroke="#d9e2c4" stroke-opacity=".6"/>
+                <path d="M-5 120 565 115M25 250 500 245M170 -10 190 370M315 35 355 360M455 0 505 310" stroke="#e9dfc9" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
+                <path d="M90 80 110 165 75 270M260 50 245 145 270 260M410 40 390 155 430 260" stroke="#e9dfc9" stroke-opacity=".35" fill="none"/>
+              </g>
+              <g filter="url(#glow)">
+                <g transform="translate(235 190)"><circle r="13" fill="#e9dfc9" fill-opacity=".18"/><circle r="6" fill="#e9dfc9"/><path d="M0 8v18" stroke="#e9dfc9" stroke-width="2"/></g>
+                <g transform="translate(490 310)"><circle r="13" fill="#8dafa6" fill-opacity=".2"/><circle r="6" fill="#8dafa6"/><path d="M0 8v18" stroke="#8dafa6" stroke-width="2"/></g>
+                <g transform="translate(390 115)"><circle r="13" fill="#e9dfc9" fill-opacity=".18"/><circle r="6" fill="#e9dfc9"/><path d="M0 8v18" stroke="#e9dfc9" stroke-width="2"/></g>
+              </g>
+              <g fill="#d9e7df" font-family="monospace" font-size="11" opacity=".7"><text x="28" y="475">CADASTRE / LAYER 01</text><text x="505" y="55">GIS • 3D</text><text x="505" y="72">SPATIAL DATA</text></g>
+            </svg>
+            <div class="map-tag"><i></i>3 ACTIVE GIS LAYERS</div>
+            <div class="telemetry"><b>SAMPLE TELEMETRY</b><span>28.6139° N, 77.2090° E</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2>One Platform. Connected<br>Land Information.</h2>
+          <p>Land records, maps and statistics are often spread across different departments and systems. This makes it difficult to understand land ownership, land use and suitability together.</p>
+          <p>TerraTech aims to bring relevant land information into one accessible digital environment, making research, analysis and planning more organised.</p>
+          <a class="btn btn-dark" href="#features"><span aria-hidden="true">↗</span> Explore More</a>
+        </div>
+        <div class="data-card">
+          <div class="data-art" role="img" aria-label="Illustration of layered cadastre, land-use and elevation information">
+            <svg viewBox="0 0 700 525" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="terrain" x2="1" y2="1"><stop stop-color="#244b56"/><stop offset="1" stop-color="#10243d"/></linearGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d8dfc8" opacity=".25"/></pattern></defs>
+              <rect width="700" height="525" fill="url(#terrain)"/><rect width="700" height="525" fill="url(#dots)"/>
+              <g fill="none" stroke="#d2c9a4" stroke-opacity=".4" stroke-width="2">
+                <path d="M-30 150Q90 30 210 150T450 150T730 150"/><path d="M-30 180Q90 60 210 180T450 180T730 180"/><path d="M-30 210Q90 90 210 210T450 210T730 210"/>
+                <path d="M-30 340Q90 220 210 340T450 340T730 340"/><path d="M-30 370Q90 250 210 370T450 370T730 370"/>
+              </g>
+              <g transform="translate(115 65)">
+                <path d="M0 80 175 10 370 75 470 25 520 250 340 345 155 290 20 340Z" fill="#a4bd9b" fill-opacity=".24" stroke="#d7d1ac" stroke-width="2"/>
+                <path d="M0 80 175 10 190 165 20 210Z" fill="#d0bd84" fill-opacity=".34" stroke="#e7dcb8"/>
+                <path d="M175 10 370 75 340 210 190 165Z" fill="#77a38f" fill-opacity=".4" stroke="#d4e0c5"/>
+                <path d="M370 75 470 25 490 180 340 210Z" fill="#c0aa79" fill-opacity=".32" stroke="#e7dcb8"/>
+                <path d="M20 210 190 165 155 290 20 340Z" fill="#79a28d" fill-opacity=".36" stroke="#d4e0c5"/>
+                <path d="M190 165 340 210 340 345 155 290Z" fill="#d2c18e" fill-opacity=".34" stroke="#e7dcb8"/>
+                <path d="M340 210 490 180 520 250 340 345Z" fill="#8caf9a" fill-opacity=".34" stroke="#d4e0c5"/>
+                <path d="M95 42 110 310M275 45 260 320M420 45 440 270M0 145 500 135M10 265 490 245" stroke="#edf0d9" stroke-opacity=".38" fill="none"/>
+              </g>
+              <g fill="#e9dfc9" font-family="monospace" font-size="12" opacity=".8"><text x="35" y="42">LAND USE / ELEVATION</text><text x="510" y="485">SPATIAL LAYERS</text></g>
+            </svg>
+          </div>
+          <div class="data-tags">
+            <div class="data-tag"><strong>Cadastre</strong><span>Parcel &amp; boundary alignment</span></div>
+            <div class="data-tag"><strong>Land Use</strong><span>Agriculture, forest &amp; urban</span></div>
+            <div class="data-tag"><strong>Suitability</strong><span>Evidence-based indicators</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem" id="problem">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">The Challenge</div><h2>Why Connected Land Intelligence Matters</h2></div>
+        <div class="card-grid">
+          <article class="info-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Scattered Data</h3><p>Land records, maps and statistics may be held by different departments and systems.</p></article>
+          <article class="info-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4M10.5 7v4l2.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Limited Visibility</h3><p>Decision-makers may find it difficult to view land ownership, use and suitability together.</p></article>
+          <article class="info-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Planning Challenges</h3><p>Inconsistent or outdated information can slow research and development planning.</p></article>
+          <article class="info-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.3 7-11V5l-7-2-7 2v5c0 6.7 7 11 7 11Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Sustainability</h3><p>Land-use decisions must consider agriculture, settlements and environmental needs.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Platform Capabilities</div><h2>Tools for Better Land Understanding</h2><p>Explore connected information through a set of organised, research-oriented capabilities designed to support clear analysis and informed decisions.</p></div>
+        <div class="feature-grid">
+          <a class="feature-card" href="#contact"><div class="feature-top"><div class="icon-box">▤</div><span class="arrow">↗</span></div><h3>Centralised Land Information</h3><p>Explore organised land-related datasets from available sources.</p></a>
+          <a class="feature-card" href="#contact"><div class="feature-top"><div class="icon-box">⌖</div><span class="arrow">↗</span></div><h3>Interactive Map Visualisation</h3><p>Understand geographic information through interactive map-based views.</p></a>
+          <a class="feature-card" href="#contact"><div class="feature-top"><div class="icon-box">⌕</div><span class="arrow">↗</span></div><h3>Smart Search and Filters</h3><p>Find relevant datasets by location or category.</p></a>
+          <a class="feature-card" href="#contact"><div class="feature-top"><div class="icon-box">▥</div><span class="arrow">↗</span></div><h3>Land-Use Comparison</h3><p>Compare available land-use indicators to understand spatial patterns.</p></a>
+          <a class="feature-card" href="#contact"><div class="feature-top"><div class="icon-box">▧</div><span class="arrow">↗</span></div><h3>Research and Reports</h3><p>Generate evidence summaries and reports for further review.</p></a>
+          <a class="feature-card" href="#contact"><div class="feature-top"><div class="icon-box">◎</div><span class="arrow">↗</span></div><h3>Evidence-Based Insights</h3><p>Bring relevant indicators together to support informed planning.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" id="workflow">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A Clearer Workflow</div><h2>From Land Data to Better Decisions</h2><p>Bring information together, review its quality and turn it into useful spatial insight.</p></div>
+        <div class="workflow-grid">
+          <article class="step-card"><div class="step-no">01</div><h3>Collect</h3><p>Bring together land-related information from available sources.</p></article>
+          <article class="step-card"><div class="step-no">02</div><h3>Validate</h3><p>Check data formats, completeness and metadata.</p></article>
+          <article class="step-card"><div class="step-no">03</div><h3>Organise</h3><p>Clean, standardise and organise the information.</p></article>
+          <article class="step-card"><div class="step-no">04</div><h3>Visualise</h3><p>Display information using maps and dashboards.</p></article>
+          <article class="step-card"><div class="step-no">05</div><h3>Analyse</h3><p>Search, filter and compare available indicators to support planning.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audience">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Who We Serve</div><h2>Built for People Working with Land</h2></div>
+        <div class="audience-grid">
+          <article class="audience-card"><div class="icon-box">⌕</div><h3>Researchers</h3><p>Find organised datasets for land-related studies and evidence.</p></article>
+          <article class="audience-card"><div class="icon-box">▦</div><h3>Government Departments</h3><p>View connected information for land administration.</p></article>
+          <article class="audience-card"><div class="icon-box">◇</div><h3>Policymakers</h3><p>Compare evidence and evaluate policy options.</p></article>
+          <article class="audience-card"><div class="icon-box">⌖</div><h3>Urban and Rural Planners</h3><p>Use spatial context to support development planning.</p></article>
+          <article class="audience-card"><div class="icon-box">♧</div><h3>Environmental Teams</h3><p>Study land-use patterns and sustainability indicators.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-content">
+            <div class="eyebrow">Explore TerraTech</div>
+            <h2>Ready to Explore Land Intelligence?</h2>
+            <p>Bring connected land information into your research and planning workflow. Start exploring a clearer view of the land around us.</p>
+            <div class="cta-actions"><a class="btn btn-primary" href="#contact">Get Started</a><a class="btn btn-outline" href="#about">Learn More</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact form: exactly three fields as requested -->
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Connect with TerraTech</div>
+          <h2>Let’s Start a Conversation.</h2>
+          <p>Share your contact details and our team can follow up about the TerraTech land governance platform, its datasets and research capabilities.</p>
+          <p>Connecting land information with research, innovation and evidence-based governance.</p>
+        </div>
+        <div class="contact-card" id="contactForm">
+          <h3>Get in Touch</h3>
+          <p class="hint">Enter your details below. All three fields are required.</p>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel" required></div>
+          <button class="btn btn-dark" id="submitDetails" type="button">Submit Details <span aria-hidden="true">↗</span></button>
+          <div id="formSuccess" class="form-status success" role="status" aria-live="polite">Thank you! Your details have been submitted.</div>
+          <div id="formError" class="form-status error" role="alert">Something went wrong. Please try again.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5 8.2 5l4.1 13.5L16.5 5 20 18.5M3 20h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>TerraTech</span></a>
+          <p>Connecting land information with research, innovation and evidence-based governance.</p>
+        </div>
+        <div><h4>QUICK LINKS</h4><div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#audience">Who We Serve</a><a href="#contact">Contact</a></div></div>
+        <div><h4>ACCOUNT</h4><div class="footer-links"><a href="#contact">Sign In</a><a href="#contact">Create Account</a></div></div>
+        <div><h4>LEGAL</h4><div class="footer-links"><a href="#contact">Privacy Policy</a><a href="#contact">Terms and Conditions</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 TerraTech. All rights reserved.</span><span>Land Data. Better Decisions.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpQMvcKgKQA62B4SJFWCxxNOpjuAgaVhiV3rGoeLq4n2wHnwc3jRGz5D7yoqExXXE9Sw/exec";
+
+    const successMessage = document.getElementById("formSuccess");
+    const errorMessage = document.getElementById("formError");
+    const submitButton = document.getElementById("submitDetails");
+
+    function showSuccess() {
+      errorMessage.style.display = "none";
+      successMessage.style.display = "block";
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("phone").value = "";
+    }
+
+    function showError() {
+      successMessage.style.display = "none";
+      errorMessage.style.display = "block";
+    }
+
+    submitButton.addEventListener("click", function () {
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const phoneInput = document.getElementById("phone");
+
+      // Validate the three fields without submitting a native HTML form.
+      if (!nameInput.checkValidity()) {
+        nameInput.reportValidity();
+        return;
+      }
+      if (!emailInput.checkValidity()) {
+        emailInput.reportValidity();
+        return;
+      }
+      if (!phoneInput.checkValidity()) {
+        phoneInput.reportValidity();
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneInput.value.trim();
+
+      if (!name || !email || !phone) {
+        showError();
+        return;
+      }
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+      successMessage.style.display = "none";
+      errorMessage.style.display = "none";
+      submitButton.disabled = true;
+      submitButton.style.opacity = "0.7";
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError())
+        .finally(() => {
+          submitButton.disabled = false;
+          submitButton.style.opacity = "1";
+        });
+    });
+
+    const nav = document.getElementById("siteNav");
+    const menuToggle = document.getElementById("menuToggle");
+    menuToggle.addEventListener("click", function () {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
